@@ -1,0 +1,224 @@
+.section {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.stage {
+  overflow: clip;
+  padding: 96px 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.header, .meta, .action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header {
+  align-items: flex-end;
+}
+
+.label, .progress, .meta, .consult > :first-child p {
+  font: 500 12px/1.3 var(--font-mono);
+  letter-spacing: .01em;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--accent-bright);
+}
+
+.header h2 {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.header h2 span { display: inline-block; }
+
+.progress {
+  display: none;
+  width: 200px;
+  text-align: right;
+  color: var(--on-dark-muted);
+}
+
+.progress div {
+  margin-top: 12px;
+  background: rgb(255 255 255 / 14%);
+}
+
+.progress span {
+  display: block;
+  height: 2px;
+  transform-origin: left;
+  background: var(--accent-bright);
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  overflow: auto hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-bright) transparent;
+  line-height: 1.6;
+}
+
+.card, .consult {
+  flex: 0 0 min(340px, 100%);
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.card {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px;
+}
+
+.card:focus-visible { outline-offset: -4px; }
+
+.photo {
+  height: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--accent-tint);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s var(--ease-out);
+}
+
+.card:hover img { transform: scale(1.05); }
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 14px 14px;
+  color: var(--grey);
+}
+
+.meta span { color: var(--accent); }
+
+.track h3 {
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  font-weight: 500;
+}
+
+.content h3 {
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.action {
+  margin-top: auto;
+  padding-top: 14px;
+  box-shadow: inset 0 1px var(--line);
+  color: var(--ink);
+  font: 500 14px/1.2 var(--font-sans);
+}
+
+.action span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background .25s, color .25s;
+}
+
+.card:is(:hover, :focus-visible) .action span {
+  background: var(--accent);
+  color: white;
+}
+
+.consult {
+  background: var(--accent);
+  justify-content: space-between;
+  padding: 32px;
+  gap: 40px;
+}
+
+.consult h3 { margin-top: 14px; }
+.consult .book {
+  margin-top: 20px;
+  gap: 14px;
+  color: var(--ink);
+}
+.book:focus-visible { outline-color: white; }
+
+@media (min-width: 1200px) {
+  .inner { gap: 48px; }
+  .header h2 { font-size: 54px; }
+  .track { gap: 24px; }
+  .track h3 { font-size: 30px; }
+  .card, .consult { flex-basis: 400px; }
+}
+
+/* Short windows use native scrolling so the header never hides card actions. */
+@media (min-width: 1200px) and (min-height: 750px) and (prefers-reduced-motion: no-preference) {
+  .section { height: calc(300vh + 1px); }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: var(--header-h) 0 32px;
+    display: flex;
+    align-items: center;
+  }
+  .track { overflow: visible; }
+  .progress { display: block; }
+}
+
+@media (max-width: 809px) {
+  .stage { padding: 72px 0; }
+  .inner { gap: 32px; }
+  .header h2 { font-size: 36px; }
+  .track h3 { font-size: 24px; }
+  .card, .consult { flex-basis: min(290px, 100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section [data-enter], .header h2 span {
+    transition: opacity .65s var(--ease-out), transform .75s var(--ease-out), filter .65s;
+  }
+  .section [data-enter]:not([data-visible], :focus-within) {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  .header:not([data-visible]) h2 span {
+    filter: blur(8px);
+    transform: translateY(30px);
+  }
+}

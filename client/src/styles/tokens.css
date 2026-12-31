@@ -1,0 +1,81 @@
+/* ==========================================================================
+   DentiqFlow — design tokens
+   Same structural design as the reference; brand palette is the DentiqFlow
+   teal variant. Change the accent block below to re-theme the whole site.
+   ========================================================================== */
+:root {
+  /* Core neutrals */
+  --ink: #0a1020;
+  --ink-soft: #1a2338;
+  --grey: #566174;
+  --grey-soft: #7b8698;
+  --page-bg: #edf1f6;
+  --surface: #ffffff;
+  --off-white: #f4f7fb;
+  --line: #d9e0ea;
+  --line-strong: #c9d2df;
+  --word-idle: #d8dfe9;
+
+  /* Accent — DentiqFlow deep teal */
+  --accent: #0b7a75;
+  --accent-strong: #075e5a;
+  --accent-deep: #064744;
+  --accent-bright: #12a39c;
+  --accent-tint: #e3f2f0;
+  --accent-soft: #cfe8e5;
+  --accent-glow: rgba(11, 122, 117, 0.32);
+
+  /* Dark surfaces (ink sections) */
+  --dark-surface: #0e1a26;
+  --dark-line: rgba(244, 247, 251, 0.12);
+  --on-dark: #f4f7fb;
+  --on-dark-muted: rgba(244, 247, 251, 0.64);
+
+  /* Status */
+  --danger: #c2412d;
+
+  /* Type */
+  --font-sans: 'Switzer', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Layout
+     Breakpoints follow the reference: desktop >= 1200, tablet 810-1199,
+     phone <= 809. */
+  --header-h: 72px;
+  --gutter: 40px;
+  --container-max: 1280px;
+  --gutter-panel: 12px;
+
+  /* Radii */
+  --r-panel: 32px;
+  --r-card: 28px;
+  --r-media: 22px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.72, 0.22, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Elevation */
+  --shadow-pill: 0 10px 26px -12px rgba(10, 16, 32, 0.22), inset 0 1px 0 #ffffff;
+  --shadow-panel: 0 30px 80px -40px rgba(10, 16, 32, 0.25);
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  :root {
+    --header-h: 80px;
+    --gutter: 60px;
+  }
+}
+
+/* Phone */
+@media (max-width: 809px) {
+  :root {
+    --header-h: 72px;
+    --gutter: 28px;
+    --gutter-panel: 8px;
+    --r-panel: 24px;
+    --r-card: 22px;
+  }
+}
